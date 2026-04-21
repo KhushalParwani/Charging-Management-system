@@ -1,0 +1,219 @@
+/* ChargeMaster Admin Panel Customization */
+
+:root {
+    --primary-color: #1a73e8;
+    --success-color: #34a853;
+    --warning-color: #fbbc04;
+    --danger-color: #ea4335;
+    --dark-color: #202124;
+}
+
+/* Header & Branding */
+#header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-bottom: 4px solid var(--primary-color);
+}
+
+#header h1 {
+    color: white;
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: 0.5px;
+}
+
+#header h1 a {
+    color: white !important;
+    text-decoration: none;
+}
+
+#header a:link, #header a:visited {
+    color: white;
+}
+
+/* Sidebar */
+.django-admin-breadcrumbs {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+/* Buttons */
+.button, input[type="submit"], input[type="button"], .submit-row input,
+a.button, .addlink, .changelink, .deletelink {
+    background: var(--primary-color);
+    border-radius: 5px;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.button:hover, input[type="submit"]:hover, input[type="button"]:hover,
+a.button:hover, .addlink:hover, .changelink:hover {
+    background: #1557b0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+}
+
+.deletelink {
+    background: var(--danger-color);
+}
+
+.deletelink:hover {
+    background: #d32f2f;
+}
+
+/* List View */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+table tbody tr:hover {
+    background: #f8f9fa !important;
+}
+
+table thead {
+    background: #f0f0f0;
+}
+
+th {
+    font-weight: 700;
+    color: var(--dark-color);
+    padding: 1rem;
+    border-bottom: 2px solid #ddd;
+}
+
+td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+/* Forms */
+.fieldBox, .form-row {
+    background: white;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+    border: 1px solid #e0e0e0;
+}
+
+input[type="text"], input[type="email"], input[type="password"],
+input[type="number"], textarea, select {
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    padding: 0.6rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus,
+input[type="number"]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+}
+
+/* Labels */
+label {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+/* Messages */
+.success {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.warning {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+}
+
+.info {
+    background: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+}
+
+/* Fieldsets */
+fieldset {
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background: #fafafa;
+}
+
+fieldset h2 {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+/* Select/Options */
+select {
+    width: 100%;
+}
+
+/* Links */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #1557b0;
+    text-decoration: underline;
+}
+
+/* Status Badges (inline) */
+.status {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status.operational {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status.maintenance {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.inactive {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #header h1 {
+        font-size: 1.3rem;
+    }
+    
+    table {
+        font-size: 0.9rem;
+    }
+    
+    th, td {
+        padding: 0.5rem;
+    }
+}

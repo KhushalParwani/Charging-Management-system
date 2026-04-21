@@ -1,0 +1,295 @@
+{% extends 'stations/base.html' %}
+
+{% block title %}{% if action == "Create" %}Create{% else %}Update{% endif %} Station{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">
+        <i class="fas fa-{% if action == 'Create' %}plus{% else %}edit{% endif %}"></i>
+        {{ action }} Charging Station
+    </h1>
+
+    <div class="form-container">
+        <form method="POST" enctype="multipart/form-data" id="station-form">
+            {% csrf_token %}
+
+            <!-- Station Name -->
+            <div class="form-group">
+                <label for="id_name">
+                    <i class="fas fa-heading"></i> Station Name
+                    <span class="tooltip" data-tooltip="Enter a descriptive station name"></span>
+                </label>
+                <input 
+                    type="text" 
+                    name="name" 
+                    id="id_name"
+                    class="form-input"
+                    placeholder="e.g., Central Charging Hub"
+                    required
+                    minlength="3"
+                    maxlength="100"
+                    value="{{ form.name.value|default:'' }}"
+                >
+                {% if form.name.errors %}
+                    <div class="form-error">
+                        {% for error in form.name.errors %}{{ error }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Location Address -->
+            <div class="form-group">
+                <label for="id_location_address">
+                    <i class="fas fa-map-marker-alt"></i> Location Address
+                    <span class="tooltip" data-tooltip="Complete street address"></span>
+                </label>
+                <textarea 
+                    name="location_address" 
+                    id="id_location_address"
+                    class="form-textarea"
+                    placeholder="Enter complete address"
+                    rows="3"
+                    required
+                >{{ form.location_address.value|default:'' }}</textarea>
+                {% if form.location_address.errors %}
+                    <div class="form-error">
+                        {% for error in form.location_address.errors %}{{ error }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Pin Code -->
+            <div class="form-group">
+                <label for="id_pin_code">
+                    <i class="fas fa-map-pin"></i> Pin Code
+                    <span class="tooltip" data-tooltip="6-digit postal code"></span>
+                </label>
+                <input 
+                    type="text" 
+                    name="pin_code" 
+                    id="id_pin_code"
+                    class="form-input"
+                    placeholder="e.g., 110001"
+                    required
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    value="{{ form.pin_code.value|default:'' }}"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, ''); if(this.value.length > 6) this.value = this.value.slice(0, 6);"
+                >
+                {% if form.pin_code.errors %}
+                    <div class="form-error">
+                        {% for error in form.pin_code.errors %}{{ error }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Connector Type -->
+            <div class="form-group">
+                <label for="id_connector_type">
+                    <i class="fas fa-plug"></i> Connector Type
+                    <span class="tooltip" data-tooltip="Select charging connector type"></span>
+                </label>
+                <select name="connector_type" id="id_connector_type" class="form-select" required>
+                    <option value="">-- Select Connector Type --</option>
+                    {% for key, label in form.fields.connector_type.choices %}
+                        {% if key %}
+                            <option value="{{ key }}" {% if form.connector_type.value == key %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+                {% if form.connector_type.errors %}
+                    <div class="form-error">
+                        {% for error in form.connector_type.errors %}{{ error }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Status -->
+            <div class="form-group">
+                <label for="id_status">
+                    <i class="fas fa-heartbeat"></i> Status
+                    <span class="tooltip" data-tooltip="Select current operational status"></span>
+                </label>
+                <select name="status" id="id_status" class="form-select" required>
+                    {% for key, label in form.fields.status.choices %}
+                        {% if key %}
+                            <option value="{{ key }}" {% if form.status.value == key %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+                {% if form.status.errors %}
+                    <div class="form-error">
+                        {% for error in form.status.errors %}{{ error }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Image -->
+            <div class="form-group">
+                <label for="id_image">
+                    <i class="fas fa-image"></i> Station Image (Optional)
+                    <span class="tooltip" data-tooltip="Upload a station image (JPG, PNG) - optional"></span>
+                </label>
+                <input 
+                    type="file" 
+                    name="image" 
+                    id="id_image"
+                    class="form-input"
+                    accept="image/*"
+                    onchange="previewImage(this)"
+                >
+                {% if form.instance.image %}
+                    <div style="margin-top: 1rem;">
+                        <img src="{{ form.instance.image.url }}" alt="Current image" style="max-width: 150px; border-radius: 8px;">
+                    </div>
+                {% endif %}
+                {% if form.image.errors %}
+                    <div class="form-error">
+                        {% for error in form.image.errors %}{{ error }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Absolute Link -->
+            <div class="form-group">
+                <label for="id_absolute_link">
+                    <i class="fas fa-link"></i> Absolute Link (Optional)
+                    <span class="tooltip" data-tooltip="Full URL to the station resource"></span>
+                </label>
+                <input 
+                    type="url" 
+                    name="absolute_link" 
+                    id="id_absolute_link"
+                    class="form-input"
+                    placeholder="https://example.com/station-1"
+                    value="{{ form.absolute_link.value|default:'' }}"
+                >
+                <small style="color: #5f6368; display: block; margin-top: 0.25rem;">
+                    Example: https://example.com/charging-station-123
+                </small>
+                {% if form.absolute_link.errors %}
+                    <div class="form-error">
+                        {% for error in form.absolute_link.errors %}{{ error }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Relative Link -->
+            <div class="form-group">
+                <label for="id_relative_link">
+                    <i class="fas fa-sitemap"></i> Relative Link (Optional)
+                    <span class="tooltip" data-tooltip="Relative path on your website"></span>
+                </label>
+                <input 
+                    type="text" 
+                    name="relative_link" 
+                    id="id_relative_link"
+                    class="form-input"
+                    placeholder="/stations/station-123"
+                    value="{{ form.relative_link.value|default:'' }}"
+                >
+                <small style="color: #5f6368; display: block; margin-top: 0.25rem;">
+                    Example: /stations/station-123 or /detail/456
+                </small>
+                {% if form.relative_link.errors %}
+                    <div class="form-error">
+                        {% for error in form.relative_link.errors %}{{ error }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Google Maps URL -->
+            <div class="form-group">
+                <label for="id_google_maps_url">
+                    <i class="fas fa-map"></i> Google Maps Location URL (Optional)
+                    <span class="tooltip" data-tooltip="Google Maps link for station location"></span>
+                </label>
+                <input 
+                    type="text" 
+                    name="google_maps_url" 
+                    id="id_google_maps_url"
+                    class="form-input"
+                    placeholder="https://maps.google.com/?q=latitude,longitude or https://goo.gl/maps/..."
+                    value="{{ form.google_maps_url.value|default:'' }}"
+                >
+                <small style="color: #5f6368; display: block; margin-top: 0.25rem;">
+                    Copy and paste the Google Maps link. Users will be redirected to this location when clicking the Location button.
+                </small>
+                {% if form.google_maps_url.errors %}
+                    <div class="form-error">
+                        {% for error in form.google_maps_url.errors %}{{ error }}{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-group" style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-{% if action == 'Create' %}plus{% else %}save{% endif %}"></i>
+                    {{ action }} Station
+                </button>
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary btn-block">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function previewImage(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.querySelector('img[alt="Current image"]');
+                if (preview) {
+                    preview.src = e.target.result;
+                    preview.style.maxWidth = '150px';
+                    preview.style.borderRadius = '8px';
+                }
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // Client-side validation
+    document.getElementById('station-form').addEventListener('submit', function(e) {
+        const name = document.getElementById('id_name').value.trim();
+        const pinCode = document.getElementById('id_pin_code').value.trim();
+        const absoluteLink = document.getElementById('id_absolute_link').value.trim();
+        const relativeLink = document.getElementById('id_relative_link').value.trim();
+        
+        if (name.length < 3) {
+            e.preventDefault();
+            alert('Station name must be at least 3 characters long');
+            return false;
+        }
+        
+        if (!/^\d{6}$/.test(pinCode)) {
+            e.preventDefault();
+            alert('Pin code must be exactly 6 digits');
+            return false;
+        }
+        
+        // Validate absolute link if provided
+        if (absoluteLink && !absoluteLink.startsWith('http://') && !absoluteLink.startsWith('https://')) {
+            e.preventDefault();
+            alert('Absolute link must start with http:// or https://');
+            return false;
+        }
+        
+        // Validate relative link if provided
+        if (relativeLink && !relativeLink.startsWith('/')) {
+            e.preventDefault();
+            alert('Relative link must start with /');
+            return false;
+        }
+        
+        return true;
+    });
+</script>
+{% endblock %}

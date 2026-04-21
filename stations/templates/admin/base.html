@@ -1,0 +1,68 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/admin_custom.css' %}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        #header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1.5rem 2rem;
+        }
+        
+        #header h1, #header h1 a {
+            color: white !important;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .module h2, .module caption {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .submit-row {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+        
+        .submit-row input, .submit-row a {
+            background: #1a73e8;
+            color: white;
+            border-radius: 5px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-row input:hover, .submit-row a:hover {
+            background: #1557b0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+        }
+        
+        .submit-row .deletelink {
+            background: #ea4335;
+        }
+        
+        .submit-row .deletelink:hover {
+            background: #d32f2f;
+        }
+    </style>
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">🔌 ChargeMaster Admin Panel</a>
+</h1>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'stations/base.html' %}
+
+{% block title %}Delete Station - Confirm{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title"><i class="fas fa-trash"></i> Delete Station</h1>
+
+    <div class="confirm-delete">
+        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #ea4335; margin-bottom: 1rem;"></i>
+        <h2>Are you sure?</h2>
+        <p>You are about to permanently delete:</p>
+        <p style="font-size: 1.2rem; font-weight: bold; color: #202124; margin-bottom: 2rem;">
+            {{ station.name }}
+        </p>
+        <p style="color: #999; margin-bottom: 2rem;">This action cannot be undone.</p>
+
+        <div class="confirm-actions">
+            <form method="POST" style="flex: 1;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-block">
+                    <i class="fas fa-check"></i> Yes, Delete
+                </button>
+            </form>
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary btn-block">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

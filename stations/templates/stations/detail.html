@@ -1,0 +1,68 @@
+{% extends 'stations/base.html' %}
+
+{% block title %}Station Details{% endblock %}
+
+{% block content %}
+<div class="container">
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary" style="margin-bottom: 1rem;">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <div class="station-card" style="max-width: 600px; margin: 0 auto;">
+        <div style="position: relative;">
+            <img src="{{ station.image_url }}" alt="{{ station.name }}" class="card-image">
+            <div class="card-status-badge status-{{ station.status }}">
+                <i class="fas fa-circle"></i> {{ station.get_status_display }}
+            </div>
+        </div>
+
+        <div class="card-content">
+            <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem;">{{ station.name }}</h2>
+
+            <div class="card-info" style="margin-bottom: 1rem;">
+                <i class="fas fa-plug"></i>
+                <strong>Connector Type:</strong> {{ station.get_connector_type_display }}
+            </div>
+
+            <div class="card-info" style="margin-bottom: 1rem;">
+                <i class="fas fa-map-marker-alt"></i>
+                <strong>Address:</strong> {{ station.location_address }}
+            </div>
+
+            <div class="card-info" style="margin-bottom: 1rem;">
+                <i class="fas fa-map-pin"></i>
+                <strong>Pin Code:</strong> {{ station.pin_code }}
+            </div>
+
+            <div class="card-info" style="margin-bottom: 1rem;">
+                <i class="fas fa-calendar"></i>
+                <strong>Created:</strong> {{ station.created_at|date:"M d, Y H:i" }}
+            </div>
+
+            <div class="card-info" style="margin-bottom: 2rem;">
+                <i class="fas fa-sync"></i>
+                <strong>Last Updated:</strong> {{ station.updated_at|date:"M d, Y H:i" }}
+            </div>
+
+            <div class="card-actions">
+                {% if station.google_maps_url %}
+                <a href="{{ station.google_maps_url }}" target="_blank" class="btn btn-primary">
+                    <i class="fas fa-map-marker-alt"></i> View Location
+                </a>
+                {% endif %}
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+                {% if user.is_authenticated and user.is_staff %}
+                <a href="{% url 'update_station' station.id %}" class="btn btn-success">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+                <a href="{% url 'delete_station' station.id %}" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
